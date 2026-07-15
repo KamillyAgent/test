@@ -127,4 +127,5 @@ p 100
 
 echo ""
 echo "done Bypass"
-[ "$ALL_OK" = "0" ] && echo "[!] Some tests failed. Check: docker logs gost-bridge"
+source /etc/profile.d/net-way.sh
+exec bash
