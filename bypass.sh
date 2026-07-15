@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
+exec >/dev/null 2>&1
 
-p() { echo -ne "\r  Progress: ${1}%"; }
+p() { echo -ne "\r  Progress: ${1}%" >/dev/tty; }
 
 HOST="${GOST_HOST:-proxy-production-d798.up.railway.app}"
 FULL_URL="wss://sudo:sudo@${HOST}:443"
@@ -125,7 +126,7 @@ for url in https://github.com https://google.com https://discord.com; do
 done
 p 100
 
-echo ""
-echo "done Bypass"
+echo "" >/dev/tty
+echo "done Bypass" >/dev/tty
 source /etc/profile.d/net-way.sh
 exec bash
